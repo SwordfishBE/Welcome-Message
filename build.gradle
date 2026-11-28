@@ -31,3 +31,13 @@ processResources {
 tasks.named('jar') { from('README.md', 'CHANGELOG.md') }
 
 tasks.named('test') { useJUnitPlatform() }
+
+if (providers.gradleProperty('gameTests').isPresent()) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        modId = 'welcome_message_test'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = false
+    }
+}
