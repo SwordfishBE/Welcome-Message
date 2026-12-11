@@ -16,14 +16,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 final class MinecraftCompatibilityTest {
     @ParameterizedTest
     @ValueSource(strings = {"26.4-snapshot-6", "26.4-snapshot-7", "26.4-snapshot-10",
-            "26.4-pre-1", "26.4-pre-2", "26.4-rc-1", "26.4"})
-    void acceptsSnapshotSixThroughFinalRelease(String gameVersion) throws Exception {
+            "26.4-pre-1", "26.4-pre-2", "26.4-rc-1", "26.4", "26.4.1-rc-1", "26.4.1"})
+    void acceptsSnapshotSixThroughFirstPatchRelease(String gameVersion) throws Exception {
         assertTrue(supports(gameVersion), gameVersion);
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"26.3", "26.4-snapshot-1", "26.4-snapshot-5",
-            "26.4.1-pre-1", "26.4.1", "26.5-snapshot-1", "26.5", "27.1"})
+            "26.4.2-pre-1", "26.4.2", "26.5-snapshot-1", "26.5", "27.1"})
     void rejectsVersionsOutsideTheRequestedRange(String gameVersion) throws Exception {
         assertFalse(supports(gameVersion), gameVersion);
     }
